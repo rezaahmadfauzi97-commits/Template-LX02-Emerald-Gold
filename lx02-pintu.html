@@ -1,1 +1,49 @@
-
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LX02 Pintu Arch</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Montserrat,sans-serif;background:#04150F;color:#F5EEDD;max-width:430px;margin:0 auto;min-height:100svh;overflow:hidden;text-align:center}
+.stage{position:relative;height:100svh;overflow:hidden}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transform:scale(1.12);filter:brightness(.5);transition:transform 2s ease .3s,filter 2s ease .3s}
+.open .photo{transform:scale(1);filter:brightness(1)}
+.shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,rgba(2,20,14,.92) 88%)}
+.door{position:absolute;top:0;bottom:0;width:51%;z-index:5;
+background-image:url('pintu-lx02.jpg');background-size:200% 100%;background-repeat:no-repeat;
+transition:transform 1.9s cubic-bezier(.75,0,.2,1)}
+.door.left{left:0;background-position:left center;box-shadow:inset -30px 0 36px rgba(0,0,0,.65)}
+.door.right{right:0;background-position:right center;box-shadow:inset 30px 0 36px rgba(0,0,0,.65)}
+.open .door.left{transform:translateX(-104%)}
+.open .door.right{transform:translateX(104%)}
+.light{position:absolute;top:0;bottom:0;left:50%;width:2px;transform:translateX(-50%);z-index:4;background:linear-gradient(180deg,transparent,#F5E6B8,transparent);box-shadow:0 0 36px 10px rgba(245,230,184,.8);opacity:0;transition:opacity .45s}
+.open .light{opacity:1}
+.content{position:absolute;left:0;right:0;bottom:36px;z-index:10;padding:0 24px;transition:opacity .55s,transform .55s}
+.open .content{opacity:0;transform:translateY(16px);pointer-events:none}
+.small{font-size:11px;letter-spacing:5px;color:#F5E6B8;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+h1{font-family:'Great Vibes',cursive;font-size:58px;font-weight:400;line-height:1.05;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.95)}
+h1 span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#F5E6B8}
+.guest{margin:12px auto;background:rgba(2,20,14,.66);backdrop-filter:blur(6px);border:1px solid rgba(201,168,106,.65);border-radius:14px;padding:9px;max-width:330px}
+.guest p{font-size:10px;letter-spacing:2px;color:#C9A86A}
+.guest b{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff}
+button{background:linear-gradient(180deg,#F5E6B8,#C9A86A);color:#123528;border:2px solid #fff;border-radius:100px;padding:14px 32px;font:700 15px Montserrat;cursor:pointer;box-shadow:0 10px 30px rgba(201,168,106,.45)}
+.reveal{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:42px;opacity:0;transform:translateY(24px);transition:opacity 1s ease 1.3s,transform 1s ease 1.3s;pointer-events:none}
+.open .reveal{opacity:1;transform:none}
+.reveal h2{font-family:'Great Vibes',cursive;font-size:62px;font-weight:400;color:#fff;line-height:1;text-shadow:0 4px 24px rgba(0,0,0,.85)}
+.reveal p{font-size:11px;letter-spacing:4px;color:#F5E6B8;font-weight:700}
+</style></head><body>
+<div class="stage" id="stage">
+<img class="photo" src="pintu-buka-lx02.jpg" alt="">
+<div class="shade"></div>
+<div class="reveal"><p>— THE WEDDING OF —</p><h2>Nadia & Farel</h2><p style="margin-top:8px">MINGGU, 20 JUNI 2027</p></div>
+<div class="light"></div>
+<div class="door left"></div>
+<div class="door right"></div>
+<div class="content">
+<p class="small">— THE WEDDING OF —</p>
+<h1>Nadia<span>&</span>Farel</h1>
+<div class="guest"><p>KEPADA YTH. BAPAK / IBU / SAUDARA/I</p><b>Tamu Undangan</b></div>
+<button onclick="document.getElementById('stage').classList.add('open')">✉ Buka Undangan</button>
+</div></div>
+</body></html>

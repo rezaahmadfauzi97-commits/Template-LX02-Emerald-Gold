@@ -7,43 +7,27 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Montserrat,sans-serif;background:#04150F;color:#F5EEDD;max-width:430px;margin:0 auto;min-height:100svh;overflow:hidden;text-align:center}
 .stage{position:relative;height:100svh;overflow:hidden}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.12);filter:brightness(.55);transition:transform 1.8s ease,filter 1.8s ease}
-.open .photo{transform:scale(1);filter:brightness(.85)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(2,20,14,.92) 84%)}
-.curtain{position:absolute;top:0;bottom:0;width:54%;z-index:5;transition:transform 1.7s cubic-bezier(.7,0,.2,1);
-background:repeating-linear-gradient(90deg,#04150F 0 14px,#0B3D2E 14px 30px,#14532D 30px 38px,#06231B 38px 54px);
-box-shadow:inset 0 -90px 70px rgba(0,0,0,.65)}
-.curtain.left{left:0;border-radius:0 0 60% 0/0 0 18% 0}
-.curtain.right{right:0;border-radius:0 0 0 60%/0 0 0 18%}
-.open .curtain.left{transform:translateX(-88%) scaleX(.72)}
-.open .curtain.right{transform:translateX(88%) scaleX(.72)}
-.valance{position:absolute;top:0;left:0;right:0;height:92px;z-index:7;
-background:repeating-linear-gradient(90deg,#04150F 0 14px,#0B3D2E 14px 30px,#14532D 30px 38px,#06231B 38px 54px);
-border-bottom:3px solid #C9A86A;border-radius:0 0 50% 50%/0 0 34px 34px;box-shadow:0 16px 30px rgba(0,0,0,.55)}
-.tie{position:absolute;top:56%;width:58px;height:12px;background:linear-gradient(180deg,#F5E6B8,#C9A86A);border-radius:100px;z-index:6;box-shadow:0 4px 14px rgba(0,0,0,.5)}
-.left .tie{right:6px;transform:rotate(-18deg)}
-.right .tie{left:6px;transform:rotate(18deg)}
-.content{position:absolute;left:0;right:0;bottom:34px;z-index:10;padding:0 22px;transition:opacity .6s,transform .6s}
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:brightness(.75)}
+.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;z-index:5;transform-origin:50% 34%;transition:transform 1.9s cubic-bezier(.6,0,.2,1),opacity 1.4s ease .45s}
+.open .cover{transform:scale(2.6);opacity:0;pointer-events:none}
+.content{position:absolute;left:0;right:0;bottom:30px;z-index:10;padding:0 22px;transition:opacity .55s,transform .55s}
 .open .content{opacity:0;transform:translateY(16px);pointer-events:none}
-.small{font-size:11px;letter-spacing:5px;color:#F5E6B8;font-weight:700}
-h1{font-family:'Great Vibes',cursive;font-size:58px;font-weight:400;line-height:1.05;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7)}
-h1 span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#F5E6B8}
-.guest{margin:12px auto;background:rgba(2,20,14,.65);border:1px solid rgba(201,168,106,.6);border-radius:14px;padding:9px;max-width:330px}
+.small{font-size:11px;letter-spacing:5px;color:#F5E6B8;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+h1{font-family:'Great Vibes',cursive;font-size:56px;font-weight:400;line-height:1.05;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.85)}
+h1 span{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#F5E6B8}
+.guest{margin:10px auto;background:rgba(2,20,14,.62);backdrop-filter:blur(6px);border:1px solid rgba(201,168,106,.6);border-radius:14px;padding:8px;max-width:330px}
 .guest p{font-size:10px;letter-spacing:2px;color:#C9A86A}
 .guest b{font-family:'Cormorant Garamond',serif;font-size:24px;color:#fff}
 button{background:linear-gradient(180deg,#F5E6B8,#C9A86A);color:#123528;border:2px solid #fff;border-radius:100px;padding:14px 32px;font:700 15px Montserrat;cursor:pointer;box-shadow:0 10px 30px rgba(201,168,106,.45)}
-.reveal{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:64px;opacity:0;transform:translateY(24px);transition:opacity 1s ease 1s,transform 1s ease 1s;pointer-events:none}
+.reveal{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:60px;background:linear-gradient(180deg,transparent 45%,rgba(2,20,14,.92) 86%);opacity:0;transform:translateY(24px);transition:opacity 1s ease 1.2s,transform 1s ease 1.2s;pointer-events:none}
 .open .reveal{opacity:1;transform:none}
-.reveal h2{font-family:'Great Vibes',cursive;font-size:64px;font-weight:400;color:#fff;line-height:1}
+.reveal h2{font-family:'Great Vibes',cursive;font-size:62px;font-weight:400;color:#fff;line-height:1}
 .reveal p{font-size:11px;letter-spacing:4px;color:#F5E6B8;font-weight:700}
 </style></head><body>
 <div class="stage" id="stage">
 <img class="photo" src="cover-lx02.jpg" alt="">
-<div class="shade"></div>
-<div class="curtain left"><div class="tie"></div></div>
-<div class="curtain right"><div class="tie"></div></div>
-<div class="valance"></div>
 <div class="reveal"><p>— THE WEDDING OF —</p><h2>Nadia & Farel</h2><p style="margin-top:8px">MINGGU, 20 JUNI 2027</p></div>
+<img class="cover" src="tirai-lx02.jpg" alt="">
 <div class="content">
 <p class="small">— THE WEDDING OF —</p>
 <h1>Nadia<span>&</span>Farel</h1>
